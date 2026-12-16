@@ -1,0 +1,17 @@
+{
+ "cols": 20,
+ "rows": 35,
+ "origin": [
+  -25.45,
+  -22.65
+ ],
+ "accessible": 612,
+ "all_turns": 541,
+ "no_turns": 41,
+ "partial_turns": 30,
+ "dropped": 0,
+ "homes": 24,
+ "offloads": 24,
+ "max_robots": 24,
+ "declutter": "removed 39 props: SM_BarelPlastic x2, SM_BottlePlastic x4, SM_BucketPlastic x1, SM_CardBox x8, SM_CratePlastic x4, SM_PaperNote x10, SM_PushcartA x1, S_TrafficCone x6, S_WetFloorSign x2, forklift x1"
+}

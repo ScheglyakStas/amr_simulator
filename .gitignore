@@ -1,0 +1,33 @@
+# colcon
+/build/
+/install/
+/log/
+
+# run outputs: logs/<run>/, out/runs/<run>/, screenshots, debug dumps
+/logs/
+/out/*
+# ... except the navigation grid that Isaac Sim builds from the scene: the mock sim needs it,
+# so a fresh clone can run --mock without Isaac Sim (Isaac Sim rewrites these on every start)
+!/out/grid.json
+!/out/fine_map.npz
+!/out/grid_stats.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# GPU crash / microcode dumps written into the working directory
+*.elf
+*.nv-gpudmp
+
+# editors, OS, local tool settings
+.vscode/
+.idea/
+*.swp
+.DS_Store
+.claude/settings.local.json
+
+# development notes for Claude Code: kept local
+CLAUDE.md

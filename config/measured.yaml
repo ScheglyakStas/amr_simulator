@@ -1,0 +1,342 @@
+# Written by sim/tools/probe_assets.py (M0); 'chosen' and 'derived' added from the probe results.
+usd:
+  robots:
+    robots:
+      asset: /Isaac/Robots/Idealworks/iwhub/iw_hub.usd
+      default_prim: /iw_hub
+      meters_per_unit: 1.0
+      up_axis: Z
+      bbox:
+        min: [-1.0333, -0.329, -0.0811]
+        max: [0.3976, 0.3301, 0.1501]
+        size: [1.4309, 0.6591, 0.2312]
+      articulation_roots: [/iw_hub]
+      joints:
+      - name: left_wheel_joint
+        path: /iw_hub/left_wheel_joint
+        type: PhysicsRevoluteJoint
+        body0: /iw_hub/chassis
+        body1: /iw_hub/left_wheel
+        axis: Y
+        drive_angular: {stiffness: 0.0, damping: 17453292.0, max_force: .inf, target_position: 0.0,
+          type: acceleration}
+      - name: right_wheel_joint
+        path: /iw_hub/right_wheel_joint
+        type: PhysicsRevoluteJoint
+        body0: /iw_hub/chassis
+        body1: /iw_hub/right_wheel
+        axis: Y
+        drive_angular: {stiffness: 0.0, damping: 17453292.0, max_force: .inf, target_position: 0.0,
+          type: acceleration}
+      - {name: left_swivel_joint, path: /iw_hub/left_swivel_joint, type: PhysicsRevoluteJoint,
+        body0: /iw_hub/chassis, body1: /iw_hub/left_swivel, axis: Z}
+      - {name: right_swivel_joint, path: /iw_hub/right_swivel_joint, type: PhysicsRevoluteJoint,
+        body0: /iw_hub/chassis, body1: /iw_hub/right_swivel, axis: Z}
+      - {name: left_caster_joint, path: /iw_hub/left_caster_joint, type: PhysicsRevoluteJoint,
+        body0: /iw_hub/left_swivel, body1: /iw_hub/left_caster, axis: Y}
+      - {name: right_caster_joint, path: /iw_hub/right_caster_joint, type: PhysicsRevoluteJoint,
+        body0: /iw_hub/right_swivel, body1: /iw_hub/right_caster, axis: Y}
+      - name: lift_joint
+        path: /iw_hub/lift_joint
+        type: PhysicsPrismaticJoint
+        body0: /iw_hub/chassis
+        body1: /iw_hub/lift
+        axis: Z
+        lowerLimit: 0.0
+        upperLimit: 0.04
+        drive_linear: {stiffness: 1000000.0, damping: 1000.0, max_force: .inf, target_position: 0.0,
+          type: acceleration}
+      rigid_bodies:
+      - path: /iw_hub/chassis
+        mass: 30.0
+        bbox:
+          min: [-1.0333, -0.3256, -0.0495]
+          max: [0.3976, 0.3259, 0.147]
+          size: [1.4309, 0.6515, 0.1965]
+      - path: /iw_hub/left_wheel
+        mass: 3.0
+        bbox:
+          min: [-0.0811, 0.2609, -0.0811]
+          max: [0.0811, 0.3182, 0.0811]
+          size: [0.1621, 0.0572, 0.1621]
+      - path: /iw_hub/right_wheel
+        mass: 3.0
+        bbox:
+          min: [-0.0811, -0.3183, -0.0811]
+          max: [0.0811, -0.2609, 0.0811]
+          size: [0.1621, 0.0573, 0.1621]
+      - path: /iw_hub/lift
+        mass: 10.0
+        bbox:
+          min: [-0.768, -0.329, -0.0188]
+          max: [0.2554, 0.3301, 0.1501]
+          size: [1.0234, 0.6591, 0.1689]
+      - path: /iw_hub/left_swivel
+        mass: 0.5
+        bbox:
+          min: [-0.7246, 0.0768, -0.0329]
+          max: [-0.6299, 0.1102, 0.0783]
+          size: [0.0947, 0.0334, 0.1111]
+      - path: /iw_hub/right_swivel
+        mass: 0.5
+        bbox:
+          min: [-0.7246, -0.1102, -0.0329]
+          max: [-0.6299, -0.0768, 0.0783]
+          size: [0.0947, 0.0334, 0.1111]
+      - path: /iw_hub/left_caster
+        mass: 1.0
+        bbox:
+          min: [-0.7445, 0.0791, -0.0776]
+          max: [-0.6099, 0.1079, 0.057]
+          size: [0.1346, 0.0288, 0.1346]
+      - path: /iw_hub/right_caster
+        mass: 1.0
+        bbox:
+          min: [-0.7445, -0.1079, -0.0776]
+          max: [-0.6099, -0.0791, 0.057]
+          size: [0.1346, 0.0288, 0.1346]
+      lift_prims: [/iw_hub/lift, /iw_hub/lift/Lift, /iw_hub/lift/Lift/Lift, /iw_hub/lift_joint]
+    multiphysics:
+      asset: /Isaac/Robots_Multiphysics/Idealworks/iwhub/iw_hub/iw_hub.usda
+      default_prim: /iw_hub
+      meters_per_unit: 1.0
+      up_axis: Z
+      bbox:
+        min: [-1.0333, -0.329, -0.0811]
+        max: [0.3976, 0.3301, 0.1501]
+        size: [1.4309, 0.6591, 0.2312]
+      articulation_roots: [/iw_hub]
+      joints:
+      - name: left_wheel_joint
+        path: /iw_hub/left_wheel_joint
+        type: PhysicsRevoluteJoint
+        body0: /iw_hub/chassis
+        body1: /iw_hub/left_wheel
+        axis: Y
+        drive_angular: {stiffness: 0.0, damping: 17453292.0, max_force: .inf, target_position: 0.0,
+          type: acceleration}
+      - name: right_wheel_joint
+        path: /iw_hub/right_wheel_joint
+        type: PhysicsRevoluteJoint
+        body0: /iw_hub/chassis
+        body1: /iw_hub/right_wheel
+        axis: Y
+        drive_angular: {stiffness: 0.0, damping: 17453292.0, max_force: .inf, target_position: 0.0,
+          type: acceleration}
+      - {name: left_swivel_joint, path: /iw_hub/left_swivel_joint, type: PhysicsRevoluteJoint,
+        body0: /iw_hub/chassis, body1: /iw_hub/left_swivel, axis: Z}
+      - {name: right_swivel_joint, path: /iw_hub/right_swivel_joint, type: PhysicsRevoluteJoint,
+        body0: /iw_hub/chassis, body1: /iw_hub/right_swivel, axis: Z}
+      - {name: left_caster_joint, path: /iw_hub/left_caster_joint, type: PhysicsRevoluteJoint,
+        body0: /iw_hub/left_swivel, body1: /iw_hub/left_caster, axis: Y}
+      - {name: right_caster_joint, path: /iw_hub/right_caster_joint, type: PhysicsRevoluteJoint,
+        body0: /iw_hub/right_swivel, body1: /iw_hub/right_caster, axis: Y}
+      - name: lift_joint
+        path: /iw_hub/lift_joint
+        type: PhysicsPrismaticJoint
+        body0: /iw_hub/chassis
+        body1: /iw_hub/lift
+        axis: Z
+        lowerLimit: 0.0
+        upperLimit: 0.04
+        drive_linear: {stiffness: 1000000.0, damping: 1000.0, max_force: .inf, target_position: 0.0,
+          type: acceleration}
+      - {name: camera_joint, path: /iw_hub/camera_joint, type: PhysicsFixedJoint,
+        body0: /iw_hub/camera_mount, body1: /iw_hub/chassis}
+      rigid_bodies:
+      - path: /iw_hub/chassis
+        mass: 30.0
+        bbox:
+          min: [-1.0333, -0.3256, -0.0495]
+          max: [0.3976, 0.3259, 0.147]
+          size: [1.4309, 0.6515, 0.1965]
+      - path: /iw_hub/left_wheel
+        mass: 3.0
+        bbox:
+          min: [-0.0811, 0.2609, -0.0811]
+          max: [0.0811, 0.3182, 0.0811]
+          size: [0.1621, 0.0572, 0.1621]
+      - path: /iw_hub/right_wheel
+        mass: 3.0
+        bbox:
+          min: [-0.0811, -0.3183, -0.0811]
+          max: [0.0811, -0.2609, 0.0811]
+          size: [0.1621, 0.0573, 0.1621]
+      - path: /iw_hub/lift
+        mass: 10.0
+        bbox:
+          min: [-0.768, -0.329, -0.0188]
+          max: [0.2554, 0.3301, 0.1501]
+          size: [1.0234, 0.6591, 0.1689]
+      - path: /iw_hub/left_swivel
+        mass: 0.5
+        bbox:
+          min: [-0.7246, 0.0768, -0.0329]
+          max: [-0.6299, 0.1102, 0.0783]
+          size: [0.0947, 0.0334, 0.1111]
+      - path: /iw_hub/right_swivel
+        mass: 0.5
+        bbox:
+          min: [-0.7246, -0.1102, -0.0329]
+          max: [-0.6299, -0.0768, 0.0783]
+          size: [0.0947, 0.0334, 0.1111]
+      - path: /iw_hub/left_caster
+        mass: 1.0
+        bbox:
+          min: [-0.7445, 0.0791, -0.0776]
+          max: [-0.6099, 0.1079, 0.057]
+          size: [0.1346, 0.0288, 0.1346]
+      - path: /iw_hub/right_caster
+        mass: 1.0
+        bbox:
+          min: [-0.7445, -0.1079, -0.0776]
+          max: [-0.6099, -0.0791, 0.057]
+          size: [0.1346, 0.0288, 0.1346]
+      - {path: /iw_hub/camera_mount, mass: 1.0, bbox: null}
+      lift_prims: [/iw_hub/lift, /iw_hub/lift/Lift, /iw_hub/lift/Lift/Lift, /iw_hub/lift_joint]
+  pallets:
+    SM_PaletteA_01:
+      asset: /Isaac/Environments/Simple_Warehouse/Props/SM_PaletteA_01.usd
+      meters_per_unit: 1.0
+      bbox:
+        min: [-0.6051, -0.5, 0.0]
+        max: [0.6082, 0.5029, 0.2111]
+        size: [1.2132, 1.0029, 0.2111]
+      colliders: [/Root/SM_PaletteA_01]
+      rigid_bodies: []
+      meshes: [/Root/SM_PaletteA_01]
+    SM_PaletteA_02:
+      asset: /Isaac/Environments/Simple_Warehouse/Props/SM_PaletteA_02.usd
+      meters_per_unit: 1.0
+      bbox:
+        min: [-0.6058, -0.4005, 0.0]
+        max: [0.6108, 0.4049, 0.2086]
+        size: [1.2166, 0.8055, 0.2086]
+      colliders: [/Root/SM_PaletteA_02]
+      rigid_bodies: []
+      meshes: [/Root/SM_PaletteA_02]
+  warehouse:
+    asset: /Isaac/Environments/Simple_Warehouse/full_warehouse.usd
+    default_prim: /Root
+    meters_per_unit: 1.0
+    bbox:
+      min: [-28.0, -41.4, -0.009]
+      max: [8.0, 33.4181, 9.3]
+      size: [36.0, 74.8181, 9.309]
+    collision_api_prims: 3473
+    collision_api_meshes: 3472
+    families:
+      SM_BarelPlastic_A: {n: 13, collider: 13, zmin: 0.21, zmax: 3.911}
+      SM_BarelPlastic_B: {n: 4, collider: 4, zmin: 0.21, zmax: 3.598}
+      SM_BarelPlastic_C: {n: 15, collider: 15, zmin: 0.001, zmax: 3.546}
+      SM_BarelPlastic_D: {n: 5, collider: 5, zmin: 1.3, zmax: 3.272}
+      SM_BeamA_9M: {n: 40, collider: 40, zmin: 8.8, zmax: 9.0}
+      SM_BottlePlasticA: {n: 18, collider: 18, zmin: 0.22, zmax: 1.651}
+      SM_BottlePlasticB: {n: 32, collider: 32, zmin: 0.22, zmax: 1.501}
+      SM_BottlePlasticC: {n: 23, collider: 23, zmin: 0.22, zmax: 1.571}
+      SM_BottlePlasticD: {n: 28, collider: 28, zmin: 0.0, zmax: 1.583}
+      SM_BottlePlasticE: {n: 19, collider: 19, zmin: 0.22, zmax: 1.576}
+      SM_BracketBeam: {n: 3, collider: 3, zmin: 6.267, zmax: 6.333}
+      SM_BracketBeam_3m: {n: 17, collider: 17, zmin: 6.267, zmax: 6.333}
+      SM_BracketSlot: {n: 39, collider: 39, zmin: 6.184, zmax: 6.416}
+      SM_BucketPlastic_B: {n: 1, collider: 1, zmin: 0.269, zmax: 0.978}
+      SM_CardBoxA: {n: 154, collider: 154, zmin: -0.0, zmax: 3.8}
+      SM_CardBoxB: {n: 390, collider: 390, zmin: 0.001, zmax: 3.81}
+      SM_CardBoxC: {n: 433, collider: 433, zmin: 0.21, zmax: 3.81}
+      SM_CardBoxD: {n: 864, collider: 864, zmin: -0.0, zmax: 3.623}
+      SM_CeilingA_6X6: {n: 72, collider: 72, zmin: 9.0, zmax: 9.0}
+      SM_CratePlasticNote_A: {n: 6, collider: 6, zmin: 1.3, zmax: 3.051}
+      SM_CratePlasticNote_B: {n: 4, collider: 4, zmin: 0.0, zmax: 2.936}
+      SM_CratePlastic_A: {n: 9, collider: 9, zmin: 1.3, zmax: 3.033}
+      SM_CratePlastic_B: {n: 14, collider: 14, zmin: 1.3, zmax: 3.082}
+      SM_CratePlastic_C: {n: 5, collider: 5, zmin: 1.3, zmax: 3.138}
+      SM_CratePlastic_D: {n: 6, collider: 6, zmin: -0.009, zmax: 2.988}
+      SM_CratePlastic_E: {n: 7, collider: 7, zmin: 0.0, zmax: 3.184}
+      SM_EmergencyBoardFull: {n: 1, collider: 1, zmin: 0.915, zmax: 2.085}
+      SM_FireExtinguisher: {n: 7, collider: 7, zmin: 0.938, zmax: 1.798}
+      SM_FloorDecal_Keepclear: {n: 1, collider: 1, zmin: 0.0, zmax: 0.0}
+      SM_FloorDecal_QuadRed2x1: {n: 1, collider: 1, zmin: 0.0, zmax: 0.0}
+      SM_FloorDecal_RecRed1X1: {n: 14, collider: 14, zmin: 0.0, zmax: 0.0}
+      SM_FloorDecal_StripeFull_4m: {n: 56, collider: 56, zmin: 0.0, zmax: 0.0}
+      SM_FuseBox: {n: 2, collider: 2, zmin: 0.0, zmax: 6.267}
+      SM_LampCeilingA: {n: 30, collider: 30, zmin: 5.826, zmax: 9.012}
+      SM_PaletteA: {n: 158, collider: 158, zmin: 0.0, zmax: 4.311}
+      SM_PaperNote_Small: {n: 12, collider: 12, zmin: 0.0, zmax: 5.582}
+      SM_Paper_Shortcut: {n: 1, collider: 1, zmin: 4.478, zmax: 4.662}
+      SM_PillarA_9M: {n: 18, collider: 18, zmin: 8.65, zmax: 9.05}
+      SM_PillarPartA_9M: {n: 18, collider: 18, zmin: -0.0, zmax: 9.0}
+      SM_PushcartA: {n: 1, collider: 1, zmin: 0.0, zmax: 0.377}
+      SM_RackFrame: {n: 70, collider: 70, zmin: -0.0, zmax: 6.0}
+      SM_RackPile: {n: 7, collider: 7, zmin: 4.1, zmax: 5.1}
+      SM_RackShelf: {n: 90, collider: 90, zmin: 0.955, zmax: 5.987}
+      SM_Rackshield: {n: 14, collider: 14, zmin: -0.0, zmax: 0.5}
+      SM_SignA: {n: 3, collider: 3, zmin: 1.354, zmax: 2.808}
+      SM_SignB: {n: 3, collider: 3, zmin: 1.206, zmax: 1.838}
+      SM_SignCVer: {n: 195, collider: 195, zmin: 1.419, zmax: 5.209}
+      SM_WallA: {n: 27, collider: 27, zmin: -0.0, zmax: 3.1}
+      SM_WallA_InnerCorner: {n: 4, collider: 4, zmin: 0.0, zmax: 3.1}
+      SM_WallB: {n: 52, collider: 52, zmin: 3.0, zmax: 9.0}
+      SM_WallB_InnerCorner: {n: 8, collider: 8, zmin: 3.0, zmax: 9.0}
+      SM_WallWire: {n: 17, collider: 17, zmin: 1.016, zmax: 9.3}
+      SM_floor02: {n: 54, collider: 54, zmin: -0.0, zmax: 0.0}
+      S_AisleSign: {n: 24, collider: 24, zmin: 2.406, zmax: 3.194}
+      S_Barcode: {n: 20, collider: 20, zmin: 0.293, zmax: 3.987}
+      S_TrafficCone: {n: 6, collider: 6, zmin: 0.0, zmax: 0.463}
+      S_WetFloorSign: {n: 2, collider: 2, zmin: 0.0, zmax: 0.645}
+      forklift: {n: 1, collider: 1, zmin: -0.002, zmax: 2.153}
+    forklifts:
+    - path: /Root/forklift
+      ref: ../../Props/Forklift/forklift.usd
+      family: forklift
+      origin: [3.18, 10.8, 0.0]
+      min: [1.433, 10.193, -0.002]
+      max: [4.927, 11.407, 2.153]
+      collider: true
+      active: true
+    inventory_file: config/warehouse_inventory.json
+    n_referenced_props: 3138
+physics:
+  asset: /Isaac/Robots/Idealworks/iwhub/iw_hub.usd
+  dt: 0.016666666666666666
+  dof_names: [left_wheel_joint, right_wheel_joint, left_swivel_joint, right_swivel_joint,
+    lift_joint, left_caster_joint, right_caster_joint]
+  link_names: [chassis, left_wheel, right_wheel, left_swivel, right_swivel, lift,
+    left_caster, right_caster]
+  settle: {origin_z: 0.08, yaw_deg: 90.0, lift_link_origin_z: 0.08, lift_q: -0.0}
+  lift:
+    up: {target: 0.04, q: 0.04, time_s: 0.017, lift_link_origin_z: 0.12, lift_top_above_floor: 0.2701}
+    down: {target: 0.0, q: -0.0, time_s: 0.017, lift_link_origin_z: 0.08, lift_top_above_floor: 0.2301}
+  odometry:
+    position_output: [-0.0001, 0.0, -0.0]
+    world_pose: [2.0, 1.0, 0.08]
+    frame: start-relative
+  drive:
+  - {cmd: 0.5, measured: 0.493, heading_drift_deg: -0.09, stop_distance: 0.031}
+  - {cmd: 1.0, measured: 0.986, heading_drift_deg: -0.34, stop_distance: 0.097}
+  - {cmd: 1.5, measured: 1.479, heading_drift_deg: 1.23, stop_distance: 0.196}
+  - {cmd: 2.0, measured: 1.973, heading_drift_deg: 2.04, stop_distance: 0.331}
+  spin:
+  - {cmd: 0.8, measured: 0.788, origin_wander_max: 0.0062, yaw_change_deg: 175.7}
+  - {cmd: 1.5, measured: 1.474, origin_wander_max: 0.0086, yaw_change_deg: 174.2}
+ros: {python: 3.12.14, ROS_DISTRO: jazzy, RMW_IMPLEMENTATION: rmw_fastrtps_cpp, ROS_DOMAIN_ID: '42',
+  ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST, uses_system_ros_libs: true, ros2_bridge_enabled: true,
+  rclpy_file: /opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py, pubsub_roundtrip: true,
+  roundtrip_s: 0.0, amr_swarm_interfaces: not built yet}
+chosen: {robot: robots, robot_asset: /Isaac/Robots/Idealworks/iwhub/iw_hub.usd, pallet: SM_PaletteA_02,
+  pallet_asset: /Isaac/Environments/Simple_Warehouse/Props/SM_PaletteA_02.usd}
+derived:
+  note: footprint relative to the robot origin = drive-axle midpoint (rotation centre,
+    verified in the physics phase)
+  footprint_x: [-1.0333, 0.3976]
+  footprint_y: [-0.329, 0.3301]
+  geometric_centre_offset_x: -0.3179
+  half_length: 0.7155
+  half_width: 0.3296
+  turn_sweep_radius: 1.0847
+  wheel_radius: 0.0811
+  wheel_base: 0.579
+  lift_top_down: 0.2301
+  lift_top_up: 0.2701
+  lift_stroke: 0.04
+  lift_centre_x: -0.2563
+  odometry_position: start-relative (add the spawn pose to get world coordinates)

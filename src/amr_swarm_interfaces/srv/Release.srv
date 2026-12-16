@@ -1,0 +1,6 @@
+# The robot is centred on its own offload stand (heading E) carrying a pallet, lift still raised. The sim detaches
+# the pallet; lowering the lift afterwards sets it down on the stand.
+string robot
+---
+bool ok
+string message

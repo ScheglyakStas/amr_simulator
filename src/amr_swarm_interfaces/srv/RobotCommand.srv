@@ -1,0 +1,8 @@
+# Operator command for one robot (served by its agent on /<robot>/command, called by the fleet monitor UI).
+#   deactivate: drop the current task, drive home, become inactive there (refused while carrying a pallet)
+#   activate:   back to work (an inactive or deactivating robot)
+#   kill:       simulated critical failure: stop at once, stay put for the rest of the run as an obstacle
+string command
+---
+bool ok
+string message

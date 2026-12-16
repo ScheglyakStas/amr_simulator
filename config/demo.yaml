@@ -1,0 +1,68 @@
+# Defaults of the iw.hub swarm demo. Launch arguments override the values they name.
+# Asset and geometry measurements live in config/measured.yaml (written by sim/tools/probe_assets.py).
+
+warehouse:
+  asset: /Isaac/Environments/Simple_Warehouse/full_warehouse.usd
+  # inner wall faces [m] (measured in M0): west, east, south, north
+  bounds: [-26.13, 5.26, -23.2, 30.4]
+  # floor props of these asset families are removed outside the racks (plus the forklift)
+  clutter_families: [SM_BarelPlastic, SM_BottlePlastic, SM_BucketPlastic, SM_CardBox, SM_CratePlastic,
+                     SM_PushcartA, S_TrafficCone, S_WetFloorSign, SM_PaletteA, SM_PaperNote, forklift]
+  clutter_max_bottom: 1.0       # loose props starting below this height count as clutter [m] (catches boxes on carts)
+
+grid:
+  cell_size: 1.5                # [m]
+  fine_res: 0.05                # occupancy-map resolution [m]
+  z_band: [0.05, 2.0]           # heights that count as obstacles [m]
+  offset: [0.0, 0.0]            # shift of the grid from centred between the walls [m]
+  turn_margin: 0.03             # inflation of the swept turn area [m]
+  edge_tolerance: 0.30          # obstacles reaching at most this far over a cell's edge do not block it [m]; the cell
+                                # then allows only what the real geometry allows (e.g. driving N/S along a rack whose
+                                # stored goods stick 10-20 cm into it). Racks are ~1.2 m wide every 4.955 m: 0 blocks 1 or 2
+                                # columns per rack at random, 0.20 blocks one (and two for the rack that truly straddles)
+                                # but still left two stray cells: the rack at x -6..-5 starts 20 cm further south than
+                                # the others (guard rail 25 cm into the row below) and a pallet stored on its 1.3 m shelf
+                                # overhangs 26 cm into the aisle. The motion bits use the real footprint (carried pallet
+                                # + turn_margin), so 0.30 stays safe: such a cell allows the axis parallel to the edge only
+
+robots:
+  count: 4
+  name_prefix: r
+
+stand:
+  # four posts carrying two rails along X; nothing crosses the robot's path (M3: cross bars at the entrance caught
+  # the raised lift plate, top 0.270 m)
+  height: 0.245                 # top of the rails [m] (robot top 0.230 lift down, 0.270 up)
+  leg_x: 0.68                   # posts at (+-leg_x, +-leg_y) from the cell centre [m]
+  leg_y: 0.43                   # robot body +-0.33: 8.5 cm to the post faces on each side (M4: 4.5 cm at 0.39 was
+                                # less than the robots' worst lateral step-end error in Isaac, ~6 cm)
+  leg_size: 0.03
+  rail_inner: 0.38              # rails span y = +-(rail_inner .. leg_y): under the pallet's outer bottom boards
+                                # (|y| <= 0.403) and 5 cm beside the lift plate (+-0.33)
+  rail_thickness: 0.01          # rails stay above the robot's top (0.230)
+
+battery:
+  move_cost: 0.5                # % per cell move
+  turn_cost: 0.5                # % per 90 degree turn
+  reserve: 10.0                 # % kept beyond the trip home when accepting a task
+  charge_rate: 0.25             # % per second (sim time) while in the home cell: 1 % per 4 s
+
+physics:
+  dt: 0.016666666666666666
+  device: cpu
+
+window:
+  # Isaac Sim window (GUI mode; headless runs use width / height as the render resolution only)
+  width: 1920
+  height: 1920
+  viewport_only: true           # no editor panels or menus: just the 3D view
+  show_fps: true                # FPS overlay in the viewport
+  camera_speed: 0.02            # viewport camera fly speed (Isaac Sim's default 0.05; set at every start)
+
+camera:
+  # named views; run_sim.py --screenshots DIR captures each one to DIR/<name>.png. Lamps hang down to ~5.8 m and
+  # the roof girders sit at ~6-9 m: keep cameras below 5.6 m. focal [mm] defaults to 18 (15 = ~70 deg wide)
+  overview: {eye: [-10.4, -22.8, 5.4], target: [-10.4, 4.0, 0.9], focal: 15.0}  # square start view from the south wall, looking at the racks
+  homes:    {eye: [-19.0, -12.5, 2.5], target: [-24.6, -7.6, 0.2]}
+  offloads: {eye: [-1.0, -12.0, 2.2], target: [3.6, -7.6, 0.2]}
+  aisle5:   {eye: [-2.6, 4.0, 2.6], target: [-2.6, 14.0, 0.3]}

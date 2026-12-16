@@ -1,0 +1,8 @@
+# The robot is centred under the order's pallet (heading E or W) with its lift raised. The sim checks that the pallet
+# is lifted off the stand, attaches it to the lift, removes the stand, and deletes the pallet this robot delivered
+# last time (it stayed on the robot's offload stand until now).
+string robot
+string order_id
+---
+bool ok
+string message   # on success: "ok", or "ok (removed delivered pallet <id>)"

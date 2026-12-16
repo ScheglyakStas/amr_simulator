@@ -1,0 +1,7 @@
+# First-come claim of an OPEN order (used by the "solo" test strategy; the coordination algorithms assign orders
+# themselves and report it with OrderEvent).
+string robot
+string order_id
+---
+bool ok
+string message

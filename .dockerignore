@@ -1,0 +1,18 @@
+# Keep the build context small: sources, config and assets only.
+.git
+build
+install
+log
+logs
+results
+out/*
+!out/grid.json
+!out/fine_map.npz
+!out/grid_stats.json
+**/__pycache__
+**/.pytest_cache
+**/*.egg-info
+*.elf
+*.nv-gpudmp
+.vscode
+.idea

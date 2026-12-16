@@ -1,0 +1,6 @@
+# Put a pallet on a stand in a grid cell (an order appears). The cell must be accessible and empty.
+string order_id
+uint32 cell
+---
+bool ok
+string message
