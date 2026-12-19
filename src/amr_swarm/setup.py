@@ -17,7 +17,6 @@ setup(
     maintainer_email="noreply@example.com",
     description="Coordination stack of the iw.hub AMR swarm demo.",
     license="Apache-2.0",
-    tests_require=["pytest"],
     entry_points={"console_scripts": [
         "mock_sim = amr_swarm.nodes.mock_sim:main",
         "robot_agent = amr_swarm.nodes.robot_agent:main",

@@ -1,7 +1,8 @@
 """Isaac Sim side of the iw.hub swarm demo.
 
-    source /opt/ros/jazzy/setup.bash && source install/setup.bash
-    ~/isaacsim/python.sh sim/run_sim.py --robots 4 [--headless] [--grid-only] [--frames N] [--screenshot out/x.png]
+    sim/isaac_python.sh sim/run_sim.py --robots 4 [--headless] [--grid-only] [--frames N] [--screenshot out/x.png]
+
+(sim/isaac_python.sh runs Kit's Python with Isaac Sim's bundled ROS 2 Lyrical; no ROS needs to be sourced.)
 
 Steps: load full_warehouse.usd and remove the ground clutter -> build the fine occupancy map from PhysX colliders and
 the 1.5 m navigation grid (out/grid.json, out/grid.png, out/fine_map.npz) -> spawn N iw.hub robots at their home

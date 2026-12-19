@@ -311,17 +311,17 @@ physics:
     world_pose: [2.0, 1.0, 0.08]
     frame: start-relative
   drive:
-  - {cmd: 0.5, measured: 0.493, heading_drift_deg: -0.09, stop_distance: 0.031}
-  - {cmd: 1.0, measured: 0.986, heading_drift_deg: -0.34, stop_distance: 0.097}
-  - {cmd: 1.5, measured: 1.479, heading_drift_deg: 1.23, stop_distance: 0.196}
-  - {cmd: 2.0, measured: 1.973, heading_drift_deg: 2.04, stop_distance: 0.331}
+  - {cmd: 0.5, measured: 0.493, heading_drift_deg: -0.09, stop_distance: 0.023}
+  - {cmd: 1.0, measured: 0.986, heading_drift_deg: -0.35, stop_distance: 0.08}
+  - {cmd: 1.5, measured: 1.479, heading_drift_deg: 1.19, stop_distance: 0.172}
+  - {cmd: 2.0, measured: 1.973, heading_drift_deg: -0.89, stop_distance: 0.298}
   spin:
-  - {cmd: 0.8, measured: 0.788, origin_wander_max: 0.0062, yaw_change_deg: 175.7}
-  - {cmd: 1.5, measured: 1.474, origin_wander_max: 0.0086, yaw_change_deg: 174.2}
-ros: {python: 3.12.14, ROS_DISTRO: jazzy, RMW_IMPLEMENTATION: rmw_fastrtps_cpp, ROS_DOMAIN_ID: '42',
-  ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST, uses_system_ros_libs: true, ros2_bridge_enabled: true,
-  rclpy_file: /opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py, pubsub_roundtrip: true,
-  roundtrip_s: 0.0, amr_swarm_interfaces: not built yet}
+  - {cmd: 0.8, measured: 0.788, origin_wander_max: 0.0037, yaw_change_deg: 176.1}
+  - {cmd: 1.5, measured: 1.474, origin_wander_max: 0.0127, yaw_change_deg: 173.7}
+ros: {python: 3.12.16, ROS_DISTRO: lyrical, RMW_IMPLEMENTATION: rmw_fastrtps_cpp,
+  ROS_DOMAIN_ID: '77', ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST, uses_system_ros_libs: false,
+  ros2_bridge_enabled: true, rclpy_file: /home/stas/isaacsim/exts/isaacsim.ros2.core/lyrical/rclpy/rclpy/__init__.py,
+  pubsub_roundtrip: true, roundtrip_s: 0.0, amr_swarm_interfaces: importable}
 chosen: {robot: robots, robot_asset: /Isaac/Robots/Idealworks/iwhub/iw_hub.usd, pallet: SM_PaletteA_02,
   pallet_asset: /Isaac/Environments/Simple_Warehouse/Props/SM_PaletteA_02.usd}
 derived:

@@ -2,6 +2,8 @@
 /build/
 /install/
 /log/
+/build_isaac/
+/install_isaac/
 
 # run outputs: logs/<run>/, out/runs/<run>/, screenshots, debug dumps
 /logs/

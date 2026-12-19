@@ -1,6 +1,6 @@
 # AMR swarm simulator: multi-robot coordination in Isaac Sim
 
-A fleet of Idealworks **iw.hub** robots serves pallet orders in Isaac Sim's `full_warehouse.usd`, driven over ROS 2 Jazzy. You pick one of three coordination algorithms at launch, and it plans the fleet:
+A fleet of Idealworks **iw.hub** robots serves pallet orders in Isaac Sim's `full_warehouse.usd`, driven over ROS 2 Lyrical. You pick one of three coordination algorithms at launch, and it plans the fleet:
 
 | `algo` | Kind | Task allocation | Paths |
 |---|---|---|---|
@@ -23,9 +23,9 @@ There is also a **mock sim**: a kinematic simulator that stands in for Isaac Sim
 
 | Set-up | You need |
 |---|---|
-| **Docker with Isaac Sim** (recommended) | Linux x86_64; NVIDIA RTX GPU with at least 8 GB (16 GB recommended) and driver ≥ 570.169; 32 GB RAM recommended; Docker with the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html); about 50 GB of disk space |
+| **Docker with Isaac Sim** (recommended) | Linux x86_64; NVIDIA RTX GPU with at least 8 GB (16 GB recommended) and driver ≥ 570.169; 32 GB RAM recommended; Docker with the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html); about 70 GB of disk space |
 | **Docker, mock sim only** | Linux with Docker. No GPU needed. |
-| **Native** (no Docker) | Ubuntu 24.04, ROS 2 Jazzy, Isaac Sim 6.2 unpacked to `~/isaacsim` (or set `ISAACSIM_PATH`), and the same GPU as above. Without Isaac Sim only the mock sim runs. |
+| **Native** (no Docker) | Ubuntu 26.04, ROS 2 Lyrical (with `python3-pyqt5` for the monitor window), Isaac Sim 6.3 unpacked to `~/isaacsim` (or set `ISAACSIM_PATH`), and the same GPU as above. Without Isaac Sim only the mock sim runs. |
 
 The windows (Isaac Sim and the fleet monitor) need a desktop session. Without one, run with `--headless --no-gui`.
 

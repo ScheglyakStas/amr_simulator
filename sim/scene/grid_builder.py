@@ -3,7 +3,7 @@
 The omap generator ray-casts against the collision geometry of the *playing* stage within a height band, so this
 must run after decluttering and before robots or stands are added (they would show up as obstacles).
 
-M1 findings about the generator (Isaac Sim 6.2):
+M1 findings about the generator (Isaac Sim 6.2; 6.3 builds the identical map):
 * its cells are centred on the global lattice ``(j + 0.5) * res`` regardless of the origin, so the grid layout is
   snapped to that lattice (``amr_swarm.core.grid.layout_for``) and the two pixel grids coincide;
 * ``get_occupied_positions()`` / ``get_free_positions()`` silently skip some rows (10 of 1110 for the warehouse),

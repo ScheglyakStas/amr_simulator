@@ -2,9 +2,9 @@
 
 Run with Isaac Sim's Python (headless):
 
-    ~/isaacsim/python.sh sim/tools/probe_assets.py --phase usd       # static USD inspection
-    ~/isaacsim/python.sh sim/tools/probe_assets.py --phase physics   # lift stroke, odometry frame
-    ~/isaacsim/python.sh sim/tools/probe_assets.py --phase ros       # rclpy / interfaces inside Kit
+    sim/isaac_python.sh sim/tools/probe_assets.py --phase usd       # static USD inspection
+    sim/isaac_python.sh sim/tools/probe_assets.py --phase physics   # lift stroke, odometry frame
+    sim/isaac_python.sh sim/tools/probe_assets.py --phase ros       # rclpy / interfaces inside Kit
 
 Each phase merges its results into config/measured.yaml under its own key and prints a summary.
 """

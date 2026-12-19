@@ -1,7 +1,7 @@
 """Render the iw.hub model once, for the fleet monitor's robot list: assets/iwhub.png (transparent background,
 cropped to the robot).
 
-    ~/isaacsim/python.sh sim/tools/render_robot.py
+    sim/isaac_python.sh sim/tools/render_robot.py
 """
 
 from pathlib import Path

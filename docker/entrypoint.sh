@@ -8,7 +8,7 @@ if [[ -x /isaac-sim/license.sh ]]; then
     /isaac-sim/license.sh >/dev/null || { /isaac-sim/license.sh; exit 1; }
 fi
 
-source /opt/ros/jazzy/setup.bash
+source /opt/ros/lyrical/setup.bash
 source /opt/amr_simulator/install/setup.bash
 cd /opt/amr_simulator
 exec "$@"

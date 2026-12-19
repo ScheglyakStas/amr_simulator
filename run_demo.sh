@@ -33,7 +33,8 @@ set -m  # job control: the sim and the launch get their own process groups, so e
 
 WS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$WS"
-ISAACSIM="${ISAACSIM_PATH:-$HOME/isaacsim}"
+export ISAACSIM_PATH="${ISAACSIM_PATH:-$HOME/isaacsim}"  # also read by sim/isaac_python.sh
+ISAACSIM="$ISAACSIM_PATH"
 
 ROBOTS=4; ALGO=cbs; MOCK=false; RATE=1.0; HEADLESS=false; GUI=true; SHOW_GRID=false; BUILD=true
 SEED=1; ORDER_INTERVAL=20.0; MAX_OPEN=0; STEP_TIME=3.0; DURATION=0; CBS_W=1.2; CBS_BUDGET=1.0
@@ -90,7 +91,7 @@ fi
 
 # ---- ROS 2 environment (local discovery for every process started here)
 if [[ -z "${ROS_DISTRO:-}" ]]; then
-    set +u; source /opt/ros/jazzy/setup.bash; set -u
+    set +u; source /opt/ros/lyrical/setup.bash; set -u
 fi
 unset ROS_DISCOVERY_SERVER ROS_SUPER_CLIENT
 export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
@@ -106,6 +107,8 @@ if [[ "$BUILD" == true ]]; then
         colcon build --symlink-install >logs/build.log 2>&1 || { tail -n 40 logs/build.log; die "build failed (logs/build.log)"; }
         touch "$STAMP"
     fi
+    # Isaac Sim imports the interfaces with its own Python: a separate build (see sim/isaac_python.sh)
+    if [[ "$MOCK" == false ]]; then sim/isaac_python.sh --build-only || die "interface build for Isaac Sim failed"; fi
 fi
 set +u; source install/setup.bash; set -u
 
@@ -148,7 +151,7 @@ if [[ "$MOCK" == false ]]; then
     SIM_ARGS=(--robots "$ROBOTS")
     [[ "$HEADLESS" == true ]] && SIM_ARGS+=(--headless)
     [[ "$SHOW_GRID" == true ]] && SIM_ARGS+=(--show-grid)
-    "$ISAACSIM/python.sh" sim/run_sim.py "${SIM_ARGS[@]}" >"$LOGS/sim.log" 2>&1 &
+    sim/isaac_python.sh sim/run_sim.py "${SIM_ARGS[@]}" >"$LOGS/sim.log" 2>&1 &
     SIM_PID=$!
     disown  # we track it ourselves; no job-control messages
     echo "[run_demo] Isaac Sim starting (pid $SIM_PID); waiting for the warehouse grid ..."
@@ -168,7 +171,7 @@ if [[ "$MOCK" == false ]]; then
 elif [[ ! -f out/grid.json || ! -f out/fine_map.npz ]]; then
     [[ -x "$ISAACSIM/python.sh" ]] || die "the mock needs out/grid.json, built once by Isaac Sim (sim/run_sim.py --grid-only)"
     echo "[run_demo] building the grid once with Isaac Sim (--grid-only) ..."
-    "$ISAACSIM/python.sh" sim/run_sim.py --grid-only --headless >"$LOGS/grid.log" 2>&1 || true
+    sim/isaac_python.sh sim/run_sim.py --grid-only --headless >"$LOGS/grid.log" 2>&1 || true
     [[ -f out/grid.json ]] || die "grid build failed, see $LOGS/grid.log"
 fi
 

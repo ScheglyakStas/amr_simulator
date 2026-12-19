@@ -1,8 +1,9 @@
 """ROS phase of the M0 probe (imported by probe_assets.py inside a running SimulationApp).
 
-Checks that system ROS 2 Jazzy rclpy works inside the Kit process (Python version match, publish + subscribe in one
-process), which ROS libraries Kit uses, and that the isaacsim.ros2.bridge extension enables with that environment.
-The custom amr_swarm_interfaces package does not exist yet in M0; its import is checked when it is built (M1).
+Checks that rclpy works inside the Kit process (publish + subscribe in one process), which ROS libraries Kit uses,
+that the isaacsim.ros2.bridge extension enables with that environment, and that amr_swarm_interfaces imports.
+Run through sim/isaac_python.sh: Kit's Python 3.12 uses Isaac Sim's bundled ROS 2 Lyrical rclpy and the Python 3.12
+interface build in install_isaac/ (the system Lyrical on Ubuntu 26.04 is built for Python 3.14).
 """
 
 from __future__ import annotations

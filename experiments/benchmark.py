@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Benchmark of the three coordination algorithms (CBS, TPTS, CBBA) on the kinematic mock sim.
 
-    source /opt/ros/jazzy/setup.bash && source ~/amr_simulator/install/setup.bash
+    source /opt/ros/lyrical/setup.bash && source ~/amr_simulator/install/setup.bash
     python3 experiments/benchmark.py run            # all runs (skips the ones that already finished)
     python3 experiments/benchmark.py plot           # results/*.csv and results/*.png from the finished runs
     python3 experiments/benchmark.py run --robots 4 --seeds 1 2 --algos cbs    # a subset
@@ -112,7 +112,7 @@ def stop(proc: subprocess.Popen) -> None:
 
 def cmd_run(args) -> None:
     if "AMENT_PREFIX_PATH" not in os.environ or "amr_swarm" not in os.environ.get("AMENT_PREFIX_PATH", ""):
-        sys.exit("source /opt/ros/jazzy/setup.bash and install/setup.bash first")
+        sys.exit("source /opt/ros/lyrical/setup.bash and install/setup.bash first")
     jobs = sorted(itertools.product(args.algos, args.robots, args.seeds), key=lambda j: (-j[1], j[2], j[0]))
     # parallel runs within a CPU budget counted in robots (a 16-robot run uses ~2.6 cores at 2x)
     print(f"{len(jobs)} runs, {args.duration:.0f} s sim time each at {args.rate}x, up to {args.max_robots} robots "

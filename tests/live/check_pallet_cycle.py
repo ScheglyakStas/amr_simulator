@@ -1,6 +1,6 @@
 """Scene-service acceptance check, runnable against mock_sim (M2) and Isaac Sim (M3):
 
-    source /opt/ros/jazzy/setup.bash && source install/setup.bash
+    source /opt/ros/lyrical/setup.bash && source install/setup.bash
     python3 tests/live/check_pallet_cycle.py [--robot r0]
 
 Drives one robot along its own grid row (home on the -x wall -> offload on the +x wall, both in the same row) with a

@@ -1,6 +1,6 @@
 """M1 acceptance check, run with system ROS 2 Python while the sim is playing:
 
-    source /opt/ros/jazzy/setup.bash && source install/setup.bash
+    source /opt/ros/lyrical/setup.bash && source install/setup.bash
     python3 tests/live/check_m1.py [--drive r1] [--lift r2]
 
 Checks: /warehouse/grid arrives (transient local) and matches out/grid.json; every robot publishes world-frame odom

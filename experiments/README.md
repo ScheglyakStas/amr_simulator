@@ -4,7 +4,7 @@
 
 ```bash
 cd ~/amr_simulator
-source /opt/ros/jazzy/setup.bash && source install/setup.bash
+source /opt/ros/lyrical/setup.bash && source install/setup.bash
 python3 experiments/benchmark.py run     # 3 algorithms x 4, 8, 12, 16 robots x seeds 1..10 = 120 runs, ~2.5 h
 python3 experiments/benchmark.py plot    # results/*.png, results/*.csv
 ```
